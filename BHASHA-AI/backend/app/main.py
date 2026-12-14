@@ -44,6 +44,7 @@ def health_check():
         "project": "BHASHA AI"
     }
 
+
 @app.post("/chat")
 async def chat(request: ChatRequest):
     message = request.message.strip()
@@ -55,7 +56,20 @@ async def chat(request: ChatRequest):
             detail="Message cannot be empty"
         )
 
-    if language not in ["english", "hindi", "telugu"]:
+    supported_languages = [
+        "english",
+        "hindi",
+        "telugu",
+        "tamil",
+        "kannada",
+        "malayalam",
+        "bengali",
+        "marathi",
+        "gujarati",
+        "punjabi"
+    ]
+
+    if language not in supported_languages:
         raise HTTPException(
             status_code=400,
             detail="Unsupported language"

@@ -98,12 +98,28 @@ function App() {
       }),
     }));
   }
+const welcomeMessages = {
+  english: "Hello! I'm BHASHA AI. How can I help you today?",
 
-  const welcomeMessages = {
-    english: "Hello! I'm BHASHA AI. How can I help you today?",
-    hindi: "नमस्ते! मैं भाषा AI हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?",
-    telugu: "నమస్కారం! నేను భాష AI. ఈరోజు మీకు ఎలా సహాయపడగలను?",
-  };
+  hindi: "नमस्ते! मैं भाषा AI हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?",
+
+  telugu: "నమస్కారం! నేను భాష AI. ఈరోజు మీకు ఎలా సహాయపడగలను?",
+
+  tamil: "வணக்கம்! நான் BHASHA AI. இன்று உங்களுக்கு எப்படி உதவ முடியும்?",
+
+  kannada: "ನಮಸ್ಕಾರ! ನಾನು BHASHA AI. ಇಂದು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
+
+  malayalam: "നമസ്കാരം! ഞാൻ BHASHA AI. ഇന്ന് നിങ്ങളെ എങ്ങനെ സഹായിക്കാം?",
+
+  bengali: "নমস্কার! আমি BHASHA AI। আজ আপনাকে কীভাবে সাহায্য করতে পারি?",
+
+  marathi: "नमस्कार! मी BHASHA AI आहे. आज मी तुम्हाला कशी मदत करू शकते?",
+
+  gujarati: "નમસ્તે! હું BHASHA AI છું. આજે હું તમને કેવી રીતે મદદ કરી શકું?",
+
+  punjabi: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ BHASHA AI ਹਾਂ। ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?"
+};
+
 
   async function copyMessage(text) {
     try {
@@ -320,18 +336,28 @@ function App() {
           <h2>Choose your language</h2>
 
           <div className="language-buttons">
-            {["english", "hindi", "telugu"].map((lang) => (
-              <button
-                key={lang}
-                className={language === lang ? "active" : ""}
-                onClick={() => setLanguage(lang)}
-              >
-                {lang === "english" && "🇬🇧 "}
-                {lang === "hindi" && "🇮🇳 "}
-                {lang === "telugu" && "🇮🇳 "}
-                {lang.charAt(0).toUpperCase() + lang.slice(1)}
-              </button>
-            ))}
+           
+{[
+  "english",
+  "hindi",
+  "telugu",
+  "tamil",
+  "kannada",
+  "malayalam",
+  "bengali",
+  "marathi",
+  "gujarati",
+  "punjabi"
+].map((lang) => (
+  <button
+    key={lang}
+    className={language === lang ? "active" : ""}
+    onClick={() => setLanguage(lang)}
+  >
+    {lang === "english" ? "🇬🇧 " : "🇮🇳 "}
+    {lang.charAt(0).toUpperCase() + lang.slice(1)}
+  </button>
+))}
           </div>
         </section>
 

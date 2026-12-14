@@ -16,6 +16,13 @@ async def generate_ai_response(message: str, language: str):
         "english": "English",
         "hindi": "Hindi",
         "telugu": "Telugu",
+        "tamil": "Tamil",
+        "kannada": "Kannada",
+        "malayalam": "Malayalam",
+        "bengali": "Bengali",
+        "marathi": "Marathi",
+        "gujarati": "Gujarati",
+        "punjabi": "Punjabi",
     }
 
     selected_language = language_names.get(language, "English")
@@ -42,6 +49,7 @@ async def generate_ai_response(message: str, language: str):
         "api-subscription-key": AI_API_KEY,
         "Content-Type": "application/json",
     }
+
     try:
         async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.post(
@@ -59,9 +67,9 @@ async def generate_ai_response(message: str, language: str):
         print("Sarvam HTTP status:", error.response.status_code)
         print("Sarvam response:", error.response.text)
         return "Sarvam AI returned an error. Please check the backend terminal."
+
     except httpx.RequestError:
         return "Unable to connect to Sarvam AI. Please try again."
+
     except (KeyError, IndexError, TypeError, ValueError):
         return "Sarvam AI returned an unexpected response."
-
-  
