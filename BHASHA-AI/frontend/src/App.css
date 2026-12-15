@@ -807,3 +807,77 @@ button {
     padding: 35px 10px;
   }
 }
+.history-search-wrapper {
+  position: relative;
+  margin: 12px 14px;
+}
+
+.history-search {
+  width: 100%;
+  padding: 11px 35px 11px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #172033;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.history-search:focus {
+  border-color: #6366f1;
+}
+
+.clear-search {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 20px;
+  cursor: pointer;
+}
+.sidebar-rename {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.sidebar-rename:hover {
+  background: #e2e8f0;
+}
+.clear-all-button {
+  width: calc(100% - 28px);
+  margin: 10px 14px;
+  padding: 10px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-all-button:hover {
+  background: #fee2e2;
+}
+.sidebar-pin {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.sidebar-pin:hover {
+  background: #e2e8f0;
+}

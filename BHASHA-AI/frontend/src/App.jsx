@@ -45,8 +45,10 @@ function App() {
       };
     }
   });
+  const [searchQuery, setSearchQuery] = useState("");
 
   const bottomRef = useRef(null);
+ 
 
   const activeChat = chatData.conversations.find(
     (chat) => chat.id === chatData.activeChatId
@@ -205,6 +207,40 @@ const welcomeMessages = {
     setFeedback({});
   }
 
+  function togglePinChat(chatId) {
+  setChatData((previous) => ({
+    ...previous,
+    conversations: previous.conversations.map((chat) =>
+      chat.id === chatId
+        ? { ...chat, pinned: !chat.pinned }
+        : chat
+    ),
+  }));
+}
+
+function renameChat(chatId) {
+  const chat = chatData.conversations.find(
+    (item) => item.id === chatId
+  );
+
+  const newTitle = window.prompt(
+    "Enter a new conversation name:",
+    chat.title
+  );
+
+  if (!newTitle || !newTitle.trim()) return;
+
+  setChatData((previous) => ({
+    ...previous,
+    conversations: previous.conversations.map((item) =>
+      item.id === chatId
+        ? { ...item, title: newTitle.trim() }
+        : item
+    ),
+  }));
+}
+
+
   function deleteChat(chatId) {
     setChatData((previous) => {
       const remaining = previous.conversations.filter(
@@ -239,6 +275,31 @@ const welcomeMessages = {
     setFeedback({});
   }
 
+  function clearAllChats() {
+  if (
+    !window.confirm(
+      "Are you sure you want to delete ALL conversations? This cannot be undone."
+    )
+  ) {
+    return;
+  }
+
+  const newChat = {
+    id: `chat-${Date.now()}`,
+    title: "New Chat",
+    messages: [],
+  };
+
+  setChatData({
+    conversations: [newChat],
+    activeChatId: newChat.id,
+  });
+
+  setSearchQuery("");
+  setMessage("");
+  setError("");
+  setFeedback({});
+}
   function clearChat() {
     setMessages([]);
     setError("");
@@ -270,9 +331,33 @@ const welcomeMessages = {
         <div className="sidebar-heading">
           YOUR CONVERSATIONS
         </div>
+        
+    
+   <div className="history-search-wrapper"></div>
+  <input
+    type="text"
+    className="history-search"
+    placeholder="🔍 Search conversations..."
+    value={searchQuery}
+    onChange={(event) => setSearchQuery(event.target.value)}
+  />
+
+  {searchQuery && (
+    <button
+      className="clear-search"
+      onClick={() => setSearchQuery("")}
+    >
+      ×
+    </button>
+  )}
 
         <div className="sidebar-history">
-          {chatData.conversations.map((chat) => (
+        {[...chatData.conversations]
+  .sort((a, b) => Number(b.pinned) - Number(a.pinned))
+  .filter((chat) =>
+    chat.title.toLowerCase().includes(searchQuery.toLowerCase())
+  )
+  .map((chat) => (
             <div
               className={`sidebar-chat ${
                 chatData.activeChatId === chat.id
@@ -292,6 +377,21 @@ const welcomeMessages = {
                 </span>
               </button>
 
+     <button
+  className="sidebar-pin"
+  title={chat.pinned ? "Unpin conversation" : "Pin conversation"}
+  onClick={() => togglePinChat(chat.id)}
+>
+  {chat.pinned ? "📌" : "📍"}
+</button>
+
+<button
+  className="sidebar-rename"
+  title="Rename conversation"
+  onClick={() => renameChat(chat.id)}
+>
+  ✏️
+</button>
               <button
                 className="sidebar-delete"
                 title="Delete conversation"
@@ -306,6 +406,13 @@ const welcomeMessages = {
             </div>
           ))}
         </div>
+
+<button
+  className="clear-all-button"
+  onClick={clearAllChats}
+>
+  🗑️ Clear All Conversations
+</button> 
 
         <div className="sidebar-footer">
           <div className="sidebar-footer-icon">भ</div>
